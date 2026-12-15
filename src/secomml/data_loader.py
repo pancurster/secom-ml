@@ -7,7 +7,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-def load_secom(zip_file_path: str) -> pd.DataFrame:
+def load_secom(zip_file_path: Path) -> pd.DataFrame:
     secom = load_raw_secom(zip_file_path)
     secom = convert_column_to_boolean(secom, column_name='faulty')
     secom = convert_to_optimal_integer_type(secom)
@@ -20,7 +20,7 @@ def convert_to_optimal_integer_type(df):
     df_copy = df.copy()
     df_int = df_copy.select_dtypes(include=np.integer)
     for col in df_int.columns:
-        downcast_type = 'signed' if any(df_int[col] < 0) else 'unsigned'
+        downcast_type = 'signed' if any(df_int[col].dropna() < 0) else 'unsigned'
         df_copy[col] = pd.to_numeric(df_int[col], downcast=downcast_type, dtype_backend='numpy_nullable')
     return df_copy
 

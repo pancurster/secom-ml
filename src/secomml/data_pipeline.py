@@ -1,11 +1,15 @@
+from sklearn.feature_selection import VarianceThreshold
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.preprocessing import Normalizer
 from sklearn.pipeline import Pipeline
-from sklearn.feature_selection import VarianceThreshold
+from sklearn.model_selection import StratifiedKFold
 
+from secomml.config_loader import load_config
 from secomml.data_cleaning import (DropColumns, MaxNanThreshold, MaxConstThreshold)
+
+cfg = load_config()
 
 def secom_create_cleanup_pipe(config=None, output='pandas'):
     return Pipeline([
@@ -33,3 +37,9 @@ def secom_drop_zero_variance_features(df):
 
 def secom_drop_ths_variance_features(df, threshold=0.0):
     return VarianceThreshold(threshold=threshold).set_output(transform='pandas').fit_transform(df)
+
+cv5 = StratifiedKFold(
+    n_splits=cfg['data']['cv_folds'],
+    shuffle=cfg['data']['cv_shuffle'],
+    random_state=cfg['project']['random_seed']
+)

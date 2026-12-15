@@ -1,0 +1,65 @@
+# =========================
+# Project
+# =========================
+project:
+  name: "secomml"
+  random_seed: 42
+  experiment_name: "baseline"
+
+# =========================
+# Data
+# =========================
+data:
+  zip_path: "data/raw/secom.zip"
+  train_path: "data/processed/train.csv"
+  test_path: "data/processed/test.csv"
+  target_column: "faulty"
+
+  validation_size: 0.25
+  cv_folds: 5
+  cv_shuffle: true
+
+# =========================
+# Preprocessing
+# =========================
+preprocessing:
+  handle_missing_values: true
+  scaling: "standard"
+
+# =========================
+# Models
+# =========================
+models:
+  random_forest:
+    params:
+      n_estimators: 100
+      max_depth: 10
+      min_samples_split: 2
+      random_state: 42
+
+# =========================
+# Training
+# =========================
+training:
+  early_stopping:
+    enabled: true
+    patience: 5
+
+# =========================
+# Evaluation
+# =========================
+evaluation:
+  metrics:
+    - roc_auc
+    - average_precision
+    - precision
+    - recall
+    - f1
+
+# =========================
+# Output
+# =========================
+output:
+  model_dir: "output/models"
+  results_dir: "output/results"
+  save_model: true
