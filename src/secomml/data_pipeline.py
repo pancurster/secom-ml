@@ -39,7 +39,13 @@ def secom_drop_ths_variance_features(df, threshold=0.0):
     return VarianceThreshold(threshold=threshold).set_output(transform='pandas').fit_transform(df)
 
 cv5 = StratifiedKFold(
-    n_splits=cfg['data']['cv_folds'],
-    shuffle=cfg['data']['cv_shuffle'],
-    random_state=cfg['project']['random_seed']
+    n_splits=cfg.data.cv_folds,
+    shuffle=cfg.data.cv_shuffle,
+    random_state=cfg.project.random_seed
+)
+
+cv3 = StratifiedKFold(
+    n_splits=3,
+    shuffle=cfg.data.cv_shuffle,
+    random_state=cfg.project.random_seed
 )

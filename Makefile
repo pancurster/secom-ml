@@ -6,3 +6,6 @@ lint:
 
 test:
 	pytest tests/
+
+mlflow:
+	mlflow ui --backend-store-uri sqlite:///notebooks/mlflow.db

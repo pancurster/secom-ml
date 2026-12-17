@@ -3,6 +3,7 @@
 # =========================
 project:
   name: "secomml"
+  seed: 42
   random_seed: 42
   experiment_name: "baseline"
 
@@ -16,6 +17,7 @@ data:
   target_column: "faulty"
 
   validation_size: 0.25
+  test_size: 0.25
   cv_folds: 5
   cv_shuffle: true
 
@@ -30,6 +32,13 @@ preprocessing:
 # Models
 # =========================
 models:
+  logreg:
+    params:
+      solver: "liblinear"
+      max_iter: 500
+      class_weight: "balanced"
+      random_state: 42
+
   random_forest:
     params:
       n_estimators: 100
@@ -49,6 +58,7 @@ training:
 # Evaluation
 # =========================
 evaluation:
+  cv_score: "average_precision"
   metrics:
     - roc_auc
     - average_precision
